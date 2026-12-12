@@ -34,3 +34,7 @@ runs:
     - name: Install JavaScript build dependencies
       shell: bash
       run: npm ci
+    # A cold plugin download can exceed the thin client's 300-second startup timeout.
+    - name: Bootstrap sbt in the foreground
+      shell: bash
+      run: sbt --server --batch reload
