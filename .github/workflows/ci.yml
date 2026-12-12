@@ -25,6 +25,7 @@ jobs:
       - uses: ./.github/actions/setup-build
         with:
           java: ${{ matrix.java }}
+          scala: ${{ matrix.scala }}
       - name: JVM and Scala.js tests
         run: sbt "coreJVM${{ matrix.scala }}/testFull; e2eJVM${{ matrix.scala }}/testFull; coreJS${{ matrix.scala }}/testFull"
 
@@ -38,6 +39,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-build
+        with:
+          scala: ${{ matrix.scala }}
       - name: Install matching Chromium and system libraries
         env:
           PLAYWRIGHT_INSTALL_DEPS: 'true'
