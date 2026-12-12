@@ -1,6 +1,9 @@
 name: Set up build
 description: Install the shared JVM, sbt and Node toolchain
 inputs:
+  scala:
+    description: Scala matrix value for the dependency cache
+    default: all
   java:
     description: JDK version
     default: '17'
@@ -11,11 +14,13 @@ runs:
       with:
         java-version: ${{ inputs.java }}
         distribution: temurin
-        cache: sbt
     - name: Read sbt version
       id: sbt-version
       shell: bash
       run: echo "version=$(sed -n 's/^sbt.version=//p' project/build.properties)" >> "$GITHUB_OUTPUT"
+    - uses: scalapb/.github/sbt-dependencies@7cdc55731ac800b260bc5a17a8fb78ebfa3dba27
+      with:
+        scope: ${{ github.job }}-${{ inputs.scala }}
     - uses: sbt/setup-sbt@v1
       with:
         sbt-runner-version: ${{ steps.sbt-version.outputs.version }}
@@ -29,3 +34,7 @@ runs:
     - name: Install JavaScript build dependencies
       shell: bash
       run: npm ci
+    # A cold plugin download can exceed the thin client's 300-second startup timeout.
+    - name: Bootstrap sbt in the foreground
+      shell: bash
+      run: sbt --server --batch reload
