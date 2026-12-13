@@ -100,7 +100,7 @@ module.exports = {
 
           versions: {
               current: {
-                  label: '0.6.x'
+                  label: '0.7.x'
               },
               '0.5.x': {
                   label: '0.5.x',
