@@ -4,7 +4,7 @@ cancelable := true
 
 connectInput := true
 
-val grpcVersion = "1.84.3"
+val grpcVersion = "1.86.0"
 
 lazy val protos = crossProject(JSPlatform, JVMPlatform)
   .in(file("protos"))

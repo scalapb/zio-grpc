@@ -9,9 +9,17 @@ the linked diffs contain the complete history. The 0.5.x line uses ZIO 1; 0.6.x 
 
 Add changes for the next release under **Unreleased**.
 
-## [Unreleased](https://github.com/scalapb/zio-grpc/compare/v0.6.4...master)
+## [Unreleased](https://github.com/scalapb/zio-grpc/compare/v0.7.0...master)
 
 No changes yet.
+
+## [0.7.0](https://github.com/scalapb/zio-grpc/compare/v0.6.4...v0.7.0)
+
+- Build against ScalaPB 1.0.0. Upgrade the generator and runtime together and
+  regenerate stubs and messages when migrating from 0.6.x.
+- Generate ZIO gRPC services for Protobuf Editions 2023, 2024, and 2026.
+- Update to gRPC Java 1.86.0, Scala.js 1.23.0, ScalaPB gRPC-Web 0.8.0, and
+  sbt-protoc 1.1.0.
 
 ## [0.6.4](https://github.com/scalapb/zio-grpc/compare/v0.6.3...v0.6.4) - 2026-10-15
 

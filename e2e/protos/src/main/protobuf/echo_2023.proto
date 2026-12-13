@@ -1,0 +1,15 @@
+edition = "2023";
+
+package scalapb.zio_grpc;
+
+message EchoRequest2023 {
+  string value = 1;
+}
+
+message EchoResponse2023 {
+  string value = 1;
+}
+
+service Echo2023 {
+  rpc Echo(EchoRequest2023) returns (EchoResponse2023);
+}

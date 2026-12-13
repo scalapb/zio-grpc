@@ -1,6 +1,9 @@
 package scalapb.zio_grpc
 
 import com.google.protobuf.ExtensionRegistry
+import com.google.protobuf.DescriptorProtos.Edition
+import com.google.protobuf.DescriptorProtos.Edition
+import com.google.protobuf.DescriptorProtos.Edition
 import scalapb.options.Scalapb
 import scalapb.compiler.ProtobufGenerator
 import com.google.protobuf.compiler.PluginProtos.CodeGeneratorResponse
@@ -43,7 +46,12 @@ object ZioCodeGenerator extends CodeGenApp {
             case file if !file.getServices().isEmpty() =>
               new ZioFilePrinter(implicits, file).result()
           },
-          Set(CodeGeneratorResponse.Feature.FEATURE_PROTO3_OPTIONAL)
+          Set(
+            CodeGeneratorResponse.Feature.FEATURE_PROTO3_OPTIONAL,
+            CodeGeneratorResponse.Feature.FEATURE_SUPPORTS_EDITIONS
+          ),
+          minimumEdition = Edition.EDITION_2023_VALUE,
+          maximumEdition = Edition.EDITION_2026_VALUE
         )
       case Left(error)   =>
         CodeGenResponse.fail(error)
@@ -78,15 +86,14 @@ class ZioFilePrinter(
     file.scalaPackage / s"Zio${NameUtils.snakeCaseToCamelCase(baseName(file.getName), true)}"
 
   def scalaFileName =
-    OuterObject.fullName.replace('.', '/') + ".scala"
+    Seq(file.scalaDirectory, OuterObject.name + ".scala").filter(_.nonEmpty).mkString("/")
 
   def content: String = {
-    val fp = new FunctionalPrinter()
-    fp.add(
-      s"package ${file.scalaPackage.fullName}",
-      "",
-      s"object ${OuterObject.name} {"
-    ).indent
+    val packageName = file.scalaPackage.fullName.stripPrefix("_root_.")
+    FunctionalPrinter()
+      .when(packageName.nonEmpty)(_.add(s"package $packageName").add())
+      .add(s"object ${OuterObject.nameSymbol} {")
+      .indent
       .print(file.getServices().asScala)((fp, s) => new ServicePrinter(s).print(fp))
       .outdent
       .add("}")

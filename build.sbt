@@ -1,12 +1,14 @@
 import Settings.stdSettings
 
-val Scala3 = "3.3.8"
+val Scala3 = "3.3.9"
 
 val Scala213 = "2.13.18"
 
 val Scala212 = "2.12.21"
 
 val ScalaVersions = Seq(Scala212, Scala213, Scala3)
+
+val GrpcWebVersion = "0.8.0"
 
 versionScheme := Some("early-semver")
 
@@ -61,7 +63,7 @@ lazy val core = projectMatrix
       .settings(browserSettings)
       .settings(
         libraryDependencies ++= Seq(
-          "com.thesamet.scalapb.grpcweb" %% "scalapb-grpcweb" % "0.7.0",
+          "com.thesamet.scalapb.grpcweb" %% "scalapb-grpcweb" % GrpcWebVersion,
           "io.github.cquiroz"            %% "scala-java-time" % "2.7.0" % "test"
         )
       )
@@ -116,7 +118,7 @@ lazy val e2eProtos =
       ScalaVersions,
       settings = Seq(
         libraryDependencies ++= Seq(
-          "com.thesamet.scalapb.grpcweb" %% "scalapb-grpcweb" % "0.7.0",
+          "com.thesamet.scalapb.grpcweb" %% "scalapb-grpcweb" % GrpcWebVersion,
           "io.github.cquiroz"            %% "scala-java-time" % "2.7.0"
         )
       )
@@ -125,6 +127,7 @@ lazy val e2eProtos =
     .settings(
       crossScalaVersions   := Seq(Scala212, Scala213),
       publish / skip       := true,
+      PB.protocVersion     := "4.37.0",
       Compile / PB.targets := Seq(
         scalapb.gen(grpc = true) -> (Compile / sourceManaged).value,
         genModule(
@@ -252,6 +255,7 @@ lazy val benchmarks =
         "com.thesamet.scalapb" %% "scalapb-runtime-grpc" % scalapb.compiler.Version.scalapbVersion,
         "io.grpc"               % "grpc-netty"           % Version.grpc
       ),
+      PB.protocVersion     := "4.37.0",
       Compile / PB.targets := Seq(
         scalapb.gen(grpc = true) -> (Compile / sourceManaged).value,
         genModule(
@@ -266,27 +270,26 @@ lazy val docs = project
   .in(file("zio-grpc-docs"))
   .dependsOn(core.jvm(Scala213))
   .settings(
-    scalaVersion                                       := Scala213,
-    publish / skip                                     := true,
-    moduleName                                         := "zio-grpc-docs",
-    mdocOut                                            := (LocalRootProject / baseDirectory).value / "zio-grpc-docs" / "target" / "mdoc",
-    mdocVariables                                      := Map(
-      "sbtProtocVersion" -> "1.1.0-RC2",
+    scalaVersion         := Scala213,
+    publish / skip       := true,
+    moduleName           := "zio-grpc-docs",
+    mdocOut              := (LocalRootProject / baseDirectory).value / "zio-grpc-docs" / "target" / "mdoc",
+    mdocVariables        := Map(
+      "sbtProtocVersion" -> "1.1.0",
       "grpcVersion"      -> Version.grpc,
-      "zioGrpcVersion"   -> "0.6.3",
+      "zioGrpcVersion"   -> "0.7.0",
       "scalapbVersion"   -> scalapb.compiler.Version.scalapbVersion
     ),
     libraryDependencies ++= Seq(
       "io.grpc"               % "grpc-netty"           % Version.grpc,
       "com.thesamet.scalapb" %% "scalapb-runtime-grpc" % scalapb.compiler.Version.scalapbVersion
     ),
-    libraryDependencySchemes += "com.thesamet.scalapb" %% "scalapb-runtime" % "always",
-    Compile / PB.targets                               := Seq(
+    Compile / PB.targets := Seq(
       scalapb.gen(grpc = true) -> (Compile / sourceManaged).value,
       genModule(
         "scalapb.zio_grpc.ZioCodeGenerator$"
       )                        -> (Compile / sourceManaged).value
     ),
-    codeGenClasspath                                   := (codeGenJVM3 / Compile / fullClasspath).value
+    codeGenClasspath     := (codeGenJVM3 / Compile / fullClasspath).value
   )
   .enablePlugins(MdocPlugin, DocusaurusPlugin)

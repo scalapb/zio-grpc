@@ -20,11 +20,9 @@ Run `fastLinkJS`, then bundle its `main.js` entry point with Webpack. See the
 full application's README for the complete commands and its `package-lock.json`
 for the tested JavaScript dependency versions.
 
-For sbt 1 applications using sbt-scalajs-bundler, select the runtime explicitly
-and override ScalaPB gRPC-web 0.7.0's transitive dependency on grpc-web 1.4.2:
+For sbt 1 applications using sbt-scalajs-bundler, declare the JavaScript
+dependency in the client build:
 
 ```scala
 Compile / npmDependencies += "grpc-web" -> "2.1.1"
-Compile / npmResolutions += "grpc-web" -> "2.1.1"
-Test / npmResolutions += "grpc-web" -> "2.1.1"
 ```

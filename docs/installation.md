@@ -11,7 +11,8 @@ avoid unintended evictions and ensure binary compatibility:
 
 | ScalaPB   | ZIO gRPC        |
 | --------- |-----------------|
-| 0.11.x    | 0.5.x           |
+| 1.0.x     | 0.7.x           |
+| 0.11.x    | 0.5.x, 0.6.x    |
 | 0.10.x    | 0.4.x           |
 
 ## Installation using SBT (Recommended)
@@ -42,6 +43,10 @@ libraryDependencies ++= Seq(
 This configuration will set up the ScalaPB code generator alongside the ZIO gRPC code generator.
 Upon compilation, the source generator will process all proto files under `src/main/protobuf`.
 The ScalaPB generator will generate case classes for all messages as well as methods to serialize and deserialize those messages. The ZIO gRPC code generator will generate code as described in the [generated code section](generated-code.md).
+
+Use `PB.protocVersion := "4.37.0"` to generate services from Protobuf Editions
+2023, 2024, and 2026. When upgrading from ScalaPB 0.11, regenerate your
+ScalaPB messages and ZIO gRPC stubs and recompile their consumers.
 
 ## Generating code using ScalaPBC (CLI)
 
