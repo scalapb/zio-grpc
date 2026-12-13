@@ -118,8 +118,8 @@ package object server {
                   Status.INVALID_ARGUMENT.withDescription(s"Got request: ${r.toProtoString}").asException()
                 )
             }
-          } ++ ZStream(Response("DONE")))
-            .ensuring(exit.succeed(Exit.succeed(Response()))))
+          } ++ ZStream(Response("DONE"))))
+          .ensuring(exit.succeed(Exit.succeed(Response())))
           .provideEnvironment(ZEnvironment(clock, console))
 
       def awaitReceived = requestReceived.await
