@@ -4,6 +4,8 @@ on:
   workflow_call:
 permissions:
   contents: read
+env:
+  SBT_OPTS: -Dsbt.override.build.repos=true
 jobs:
   publish:
     runs-on: ubuntu-24.04

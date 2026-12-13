@@ -7,6 +7,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' || (github.ref != 'refs/heads/master' && !startsWith(github.ref, 'refs/tags/')) }}
 env:
   JVM_OPTS: -Xmx3G -XX:MaxDirectMemorySize=512m
+  SBT_OPTS: -Dsbt.override.build.repos=true
 
 jobs:
   build:

@@ -19,7 +19,7 @@ No changes yet.
   regenerate stubs and messages when migrating from 0.6.x.
 - Generate ZIO gRPC services for Protobuf Editions 2023, 2024, and 2026.
 - Update to gRPC Java 1.86.0, Scala.js 1.23.0, ScalaPB gRPC-Web 0.8.0, and
-  sbt-protoc 1.1.0.
+  sbt-protoc 1.1.0. Move the project and examples to sbt 2.1.2 and ZIO 2.1.27.
 
 ## [0.6.4](https://github.com/scalapb/zio-grpc/compare/v0.6.3...v0.6.4) - 2026-10-15
 
