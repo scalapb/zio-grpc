@@ -32,6 +32,8 @@ jobs:
       - name: Publish to Central Portal
         run: sbt ci-release
         env:
+          CI_RELEASE: publishSigned
+          CI_SNAPSHOT_RELEASE: publish
           PGP_PASSPHRASE: ${{ secrets.PGP_PASSPHRASE }}
           PGP_SECRET: ${{ secrets.PGP_SECRET }}
           SONATYPE_PASSWORD: ${{ secrets.SONATYPE_PASSWORD }}
