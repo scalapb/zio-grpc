@@ -91,4 +91,4 @@ jobs:
       - name: Deploy documentation
         if: steps.current.outputs.deploy == 'true'
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
